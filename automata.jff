@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<structure>
+    <type>fa</type>
+    <automaton>
+        <!-- ESTADOS -->
+        <state id="0" name="q0">
+            <x>100.0</x>
+            <y>350.0</y>
+            <initial/>
+        </state>
+        <state id="1" name="q_var">
+            <x>300.0</x>
+            <y>100.0</y>
+            <final/>
+        </state>
+        <state id="2" name="q_int">
+            <x>300.0</x>
+            <y>200.0</y>
+            <final/>
+        </state>
+        <state id="3" name="q_dot_start">
+            <x>300.0</x>
+            <y>300.0</y>
+        </state>
+        <state id="4" name="q_real">
+            <x>500.0</x>
+            <y>250.0</y>
+            <final/>
+        </state>
+        <state id="5" name="q_exp">
+            <x>650.0</x>
+            <y>200.0</y>
+        </state>
+        <state id="6" name="q_exp_sign">
+            <x>800.0</x>
+            <y>150.0</y>
+        </state>
+        <state id="7" name="q_exp_val">
+            <x>950.0</x>
+            <y>200.0</y>
+            <final/>
+        </state>
+        <state id="8" name="q_op">
+            <x>300.0</x>
+            <y>400.0</y>
+            <final/>
+        </state>
+        <state id="9" name="q_slash">
+            <x>300.0</x>
+            <y>500.0</y>
+            <final/>
+        </state>
+        <state id="10" name="q_comm">
+            <x>500.0</x>
+            <y>500.0</y>
+            <final/>
+        </state>
+        <state id="11" name="q_lparen">
+            <x>300.0</x>
+            <y>600.0</y>
+            <final/>
+        </state>
+        <state id="12" name="q_rparen">
+            <x>300.0</x>
+            <y>700.0</y>
+            <final/>
+        </state>
+        <state id="13" name="q_ws">
+            <x>300.0</x>
+            <y>800.0</y>
+            <final/>
+        </state>
+
+        <!-- TRANSICIONES DESDE q0 -->
+        <transition><from>0</from><to>1</to><read>[a-zA-Z]</read></transition>
+        <transition><from>0</from><to>1</to><read>E</read></transition>
+        <transition><from>0</from><to>2</to><read>[0-9]</read></transition>
+        <transition><from>0</from><to>3</to><read>.</read></transition>
+        <transition><from>0</from><to>8</to><read>SIGN (+,-)</read></transition>
+        <transition><from>0</from><to>8</to><read>OP (=,*,^)</read></transition>
+        <transition><from>0</from><to>9</to><read>/</read></transition>
+        <transition><from>0</from><to>11</to><read>(</read></transition>
+        <transition><from>0</from><to>12</to><read>)</read></transition>
+        <transition><from>0</from><to>13</to><read>WS</read></transition>
+        <transition><from>0</from><to>13</to><read>NL</read></transition>
+
+        <!-- TRANSICIONES q_var -->
+        <transition><from>1</from><to>1</to><read>[a-zA-Z]</read></transition>
+        <transition><from>1</from><to>1</to><read>E</read></transition>
+        <transition><from>1</from><to>1</to><read>[0-9]</read></transition>
+        <transition><from>1</from><to>1</to><read>_</read></transition>
+
+        <!-- TRANSICIONES q_int -->
+        <transition><from>2</from><to>2</to><read>[0-9]</read></transition>
+        <transition><from>2</from><to>4</to><read>.</read></transition>
+        <transition><from>2</from><to>5</to><read>E</read></transition>
+
+        <!-- TRANSICIONES q_dot_start -->
+        <transition><from>3</from><to>4</to><read>[0-9]</read></transition>
+
+        <!-- TRANSICIONES q_real -->
+        <transition><from>4</from><to>4</to><read>[0-9]</read></transition>
+        <transition><from>4</from><to>5</to><read>E</read></transition>
+
+        <!-- TRANSICIONES q_exp -->
+        <transition><from>5</from><to>7</to><read>[0-9]</read></transition>
+        <transition><from>5</from><to>6</to><read>SIGN (+,-)</read></transition>
+
+        <!-- TRANSICIONES q_exp_sign -->
+        <transition><from>6</from><to>7</to><read>[0-9]</read></transition>
+
+        <!-- TRANSICIONES q_exp_val -->
+        <transition><from>7</from><to>7</to><read>[0-9]</read></transition>
+
+        <!-- TRANSICIONES q_slash y q_comm -->
+        <transition><from>9</from><to>10</to><read>/</read></transition>
+        <transition><from>10</from><to>10</to><read>Cualquier char excepto NL</read></transition>
+        <transition><from>10</from><to>0</to><read>NL</read></transition> <!-- Reinicia el lexer al terminar el comentario -->
+
+        <!-- TRANSICIONES q_ws -->
+        <transition><from>13</from><to>13</to><read>WS</read></transition>
+        <transition><from>13</from><to>13</to><read>NL</read></transition>
+    </automaton>
+</structure>

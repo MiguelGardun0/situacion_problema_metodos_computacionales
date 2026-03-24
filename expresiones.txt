@@ -1,0 +1,23 @@
+// Archivo de pruebas exhaustivas para el Lexer Aritmético
+
+// 1. Enteros y Operaciones Básicas
+suma = 10 + 25
+resta = 100 - 42
+
+// 2. Números Reales y Jerarquía con Paréntesis
+pi = 3.14159
+radio = 2.5
+area_circulo = pi * (radio ^ 2)
+
+// 3. Notación Científica (positiva y negativa)
+constante_planck = 6.626E-34
+numero_avogadro = 6.022E23
+energia = constante_planck * (3.0E8 / 5.0E-7)
+
+// 4. Variables compuestas y Agrupaciones complejas
+var_x1 = (10.5 + 2.3E-4) / (suma * 2)
+resultado_final = var_x1 ^ 3
+
+// 5. Pruebas de Errores Léxicos (caracteres no reconocidos por el AFD)
+precio$ = 500
+correo@tec = 1
